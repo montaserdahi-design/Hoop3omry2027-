@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>في سما معمولة لينا إحنا الاتنين</title>
+    <link href="https://googleapis.com" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: linear-gradient(180deg, #1b1734 0%, #241e42 50%, #3a234b 100%);
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow-x: hidden;
+            padding: 25px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        #music-btn {
+            position: fixed;
+            top: 18px;
+            left: 18px;
+            background: rgba(246, 200, 95, 0.15);
+            border: 1.5px solid #f6c85f;
+            color: #f6c85f;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            font-size: 16px;
+            cursor: pointer;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            z-index: 20;
+        }
+
+        #login-screen {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 340px;
+            z-index: 2;
+            transition: opacity 0.5s ease;
+        }
+
+        .title-login {
+            font-size: 32px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .moon {
+            font-size: 75px;
+            margin-bottom: 30px;
+            filter: drop-shadow(0 0 12px rgba(255, 223, 100, 0.25));
+        }
+
+        input[type="text"] {
+            width: 100%;
+            height: 54px;
+            padding: 0 24px;
+            border-radius: 30px;
+            border: none;
+            outline: none;
+            font-size: 18px;
+            text-align: right;
+            background: #ffffff;
+            color: #1b1734;
+            font-weight: 700;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            margin-bottom: 18px;
+        }
+
+        input[type="text"]::placeholder {
+            color: #888888;
+            font-weight: 600;
+        }
+
+        .btn-gold {
+            background-color: #f6c85f;
+            color: #1b1734;
+            border: none;
+            padding: 12px 42px;
+            border-radius: 30px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(246, 200, 95, 0.35);
+            transition: transform 0.15s ease;
+        }
+
+        .btn-gold:active {
+            transform: scale(0.95);
+        }
+
+        #error-msg {
+            color: #ff7675;
+            font-size: 15px;
+            margin-top: 12px;
+            min-height: 22px;
+        }
+
+        #sky-screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            max-width: 380px;
+            z-index: 2;
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .sky-header {
+            font-size: 32px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            color: #ffffff;
+        }
+
+        .counter {
+            font-size: 16px;
+            color: #d8d3eb;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .heart-container {
+            position: relative;
+            width: 330px;
+            height: 290px;
+            margin: 5px auto;
+        }
+
+        svg {
+            width: 100%;
+            height: 100%;
+            overflow: visible;
+        }
+
+        #heart-fill {
+            fill: rgba(138, 43, 75, 0.45);
+            opacity: 0;
+            transition: opacity 1s ease;
+        }
+
+        .star-line {
+            stroke: #f6c85f;
+            stroke-width: 2.2;
+            stroke-linecap: round;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+
+        .star-node {
+            cursor: pointer;
+            transition: transform 0.25s ease;
+            transform-box: fill-box;
+            transform-origin: center;
+        }
+
+        .star-node:active {
+            transform: scale(1.2);
+        }
+
+        .star-shape {
+            fill: #5a5670;
+            stroke: none;
+            transition: fill 0.35s ease, filter 0.35s ease;
+        }
+
+        .star-node.lit .star-shape {
+            fill: #f6c85f;
+            filter: drop-shadow(0 0 8px rgba(246, 200, 95, 0.7));
+        }
+
+        #message-box {
+            min-height: 70px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 19px;
+            font-weight: 600;
+            color: #ffffff;
+            margin-top: 15px;
+            padding: 0 12px;
+            line-height: 1.6;
+            transition: opacity 0.25s ease;
+        }
+
+        #final-section {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            width: 100%;
+            margin-top: 15px;
+            animation: fadeIn 0.9s ease forwards;
+        }
+
+        .final-big-quote {
+            font-size: 27px;
+            font-weight: 700;
+            color: #ffffff;
+            line-height: 1.5;
+            margin-bottom: 14px;
+        }
+
+        .question-box {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .question-text {
+            font-size: 17px;
+            color: #e2ddf5;
+            font-weight: 600;
+        }
+
+        .choices {
+            display: flex;
+            gap: 14px;
+            justify-content: center;
+        }
+
+        .choice-btn {
+            background-color: #f6c85f;
+            border: none;
+            color: #1b1734;
+            padding: 10px 30px;
+            border-radius: 25px;
+            font-size: 17px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(246, 200, 95, 0.3);
+            transition: transform 0.2s ease;
+        }
+
+        .choice-btn:active {
+            transform: scale(0.95);
+        }
+
+        #final-celebration {
+            display: none;
+            font-size: 28px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-top: 15px;
+            animation: popIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop>
+        <source src="song.mp3" type="audio/mpeg">
+    </audio>
+
+    <button id="music-btn" onclick="toggleMusic()">🔊</button>
+
+    <div id="login-screen">
+        <div class="title-login">في سما معمولة<br>لينا إحنا الاتنين</div>
+        <div class="moon">🌚</div>
+        <input type="text" id="password-input" placeholder="الباسورد" autocomplete="off">
+        <button class="btn-gold" onclick="checkPassword()">افتح السما</button>
+        <div id="error-msg"></div>
+    </div>
+
+    <div id="sky-screen">
+        <div class="sky-header">نوّر نجومنا</div>
+        <div class="counter" id="counter-text">0 من 10</div>
+
+        <div class="heart-container">
+            <svg viewBox="0 0 330 290" id="heart-svg">
+                <polygon id="heart-fill" points="165,75 200,40 255,50 290,100 265,175 165,260 65,175 40,100 75,50 130,40" />
+                <g id="lines-group"></g>
+                <g id="stars-group"></g>
+            </svg>
+        </div>
+
+        <div id="message-box">دوس على أي نجمة ✨</div>
+
+        <div id="final-section">
+            <div class="final-big-quote" id="big-quote-text">من بين كل النجوم،<br>اخترتك انت يا سوفيتي ❤️</div>
+            
+            <div class="question-box" id="question-area">
+                <div class="question-text">سنة 2027 لينا سوا؟</div>
+                <div class="choices">
+                    <button class="choice-btn" onclick="celebrate()">طبعًا</button>
+                    <button class="choice-btn" onclick="celebrate()">أكيد</button>
+                </div>
+            </div>
+
+            <div id="final-celebration">كل سنة وإحنا سوا ❤️</div>
+        </div>
+    </div>
+
+    <script>
+        const music = document.getElementById('bg-music');
+        const musicBtn = document.getElementById('music-btn');
+        let isPlaying = false;
+
+        function checkPassword() {
+            const input = document.getElementById('password-input').value.trim();
+            const errorMsg = document.getElementById('error-msg');
+            if (input === '2027') {
+                music.play().then(() => {
+                    isPlaying = true;
+                    musicBtn.style.display = 'flex';
+                }).catch(() => {
+                    musicBtn.style.display = 'flex';
+                    musicBtn.textContent = '🔇';
+                });
+
+                document.getElementById('login-screen').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('login-screen').style.display = 'none';
+                    document.getElementById('sky-screen').style.display = 'flex';
+                }, 450);
+            } else {
+                errorMsg.textContent = 'الباسورد غلط.. جرب تاني ❤️';
+            }
+        }
+
+        function toggleMusic() {
+            if (isPlaying) {
+                music.pause();
+                musicBtn.textContent = '🔇';
+            } else {
+                music.play();
+                musicBtn.textContent = '🔊';
+            }
+            isPlaying = !isPlaying;
+        }
+
+        document.getElementById('password-input').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') checkPassword();
+        });
+
+        const starCoords = [
+            { x: 165, y: 75 },
+            { x: 200, y: 40 },
+            { x: 255, y: 50 },
+            { x: 290, y: 100 },
+            { x: 265, y: 175 },
+            { x: 165, y: 260 },
+            { x: 65,  y: 175 },
+            { x: 40,  y: 100 },
+            { x: 75,  y: 50 },
+            { x: 130, y: 40 }
+        ];
+
+        const messages = [
+            "أول مرة اتكلمنا مكنتش أعرف إنك هتبقى يومي كله وحياتي كلهاا",
+            "ضحكتك بتصلح أي يوم وحش",
+            "بحب إنك فاكر تفاصيلي الصغيرة",
+            "حتى سكوتنا سوا حلو",
+            "إنت أول حد ببقى عايزة أحكيله",
+            "معاك بحس إني في بيتي.. باختصار إنت أماني",
+            "خناقاتنا بتخلص، وإحنا لا",
+            "لسه بفرح لما اسمك يظهر على موبايلي، كأنها أول مرة",
+            "عايزة أعمل معاك ذكريات أكتر",
+            "ولو الزمن رجع هختارك تاني"
+        ];
+
+        let litCount = 0;
+        const litStatus = new Array(10).fill(false);
+        const starsGroup = document.getElementById('stars-group');
+        const linesGroup = document.getElementById('lines-group');
+        const svgNS = "http://www.w3.org/2000/svg";
+
+        for (let i = 0; i < starCoords.length; i++) {
+            const nextIndex = (i + 1) % starCoords.length;
+            const line = document.createElementNS(svgNS, "line");
+            line.setAttribute("x1", starCoords[i].x);
+            line.setAttribute("y1", starCoords[i].y);
+            line.setAttribute("x2", starCoords[nextIndex].x);
+            line.setAttribute("y2", starCoords[nextIndex].y);
+            line.setAttribute("class", "star-line");
+            line.setAttribute("id", `line-${i}`);
+            linesGroup.appendChild(line);
+        }
+
+        starCoords.forEach((coord, index) => {
+            const g = document.createElementNS(svgNS, "g");
+            g.setAttribute("class", "star-node");
+            g.setAttribute("transform", `translate(${coord.x}, ${coord.y})`);
+            
+            const polygon = document.createElementNS(svgNS, "polygon");
+            polygon.setAttribute("points", "0,-15 4.5,-5 15,-5 6.5,2 9.5,13 0,6.5 -9.5,13 -6.5,2 -15,-5 -4.5,-5");
+            polygon.setAttribute("class", "star-shape");
+            
+            const hitArea = document.createElementNS(svgNS, "circle");
+            hitArea.setAttribute("r", "24");
+            hitArea.setAttribute("fill", "transparent");
+
+            g.appendChild(polygon);
+            g.appendChild(hitArea);
+            
+            g.addEventListener('click', () => lightStar(index, g));
+            starsGroup.appendChild(g);
+        });
+
+        function lightStar(index, element) {
+            if (litStatus[index]) {
+                showMessage(messages[index]);
+                return;
+            }
+
+            litStatus[index] = true;
+            element.classList.add('lit');
+            
+            showMessage(messages[litCount]);
+            
+            litCount++;
+            document.getElementById('counter-text').textContent = `${litCount} من 10`;
+
+            updateLines();
+
+            if (litCount === 10) {
+                completeHeart();
+            }
+        }
+
+        function showMessage(text) {
+            const msgBox = document.getElementById('message-box');
+            msgBox.style.opacity = '0';
+            setTimeout(() => {
+                msgBox.textContent = text;
+                msgBox.style.opacity = '1';
+            }, 200);
+        }
+
+        function updateLines() {
+            for (let i = 0; i < 10; i++) {
+                const next = (i + 1) % 10;
+                if (litStatus[i] && litStatus[next]) {
+                    document.getElementById(`line-${i}`).style.opacity = '1';
+                }
+            }
+        }
+
+        function completeHeart() {
+            setTimeout(() => {
+                document.getElementById('heart-fill').style.opacity = '1';
+                document.getElementById('final-section').style.display = 'flex';
+            }, 500);
+        }
+
+        function celebrate() {
+            document.getElementById('big-quote-text').style.display = 'none';
+            document.getElementById('question-area').style.display = 'none';
+            document.getElementById('final-celebration').style.display = 'block';
+        }
+    </script>
+</body>
+</html>
