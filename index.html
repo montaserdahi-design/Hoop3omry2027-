@@ -306,7 +306,7 @@
         <div id="message-box">دوس على أي نجمة ✨</div>
 
         <div id="final-section">
-            <div class="final-big-quote" id="big-quote-text">من بين كل النجوم،<br>اخترتك انت يا سوفيتي ❤️</div>
+            <div class="final-big-quote" id="big-quote-text">من بين كل النجوم،<br>اخترتك انت يا سوفيتي🌚 ❤️</div>
             
             <div class="question-box" id="question-area">
                 <div class="question-text">سنة 2027 لينا سوا؟</div>
@@ -316,7 +316,8 @@
                 </div>
             </div>
 
-            <div id="final-celebration">كل سنة وإحنا سوا ❤️</div>
+            <div id="final-celebration">كل سنة وإحنا سوا يا حبيب قلبي ♥️🎉🫂<br><span style="font-size: 36px; color: #f6c85f; display: block; margin-top: 12px;">بحبك ❤️🥹🫂</span></div>
+
         </div>
     </div>
 
@@ -376,16 +377,16 @@
         ];
 
         const messages = [
-            "أول مرة اتكلمنا مكنتش أعرف إنك هتبقى يومي كله وحياتي كلهاا",
-            "ضحكتك بتصلح أي يوم وحش",
-            "بحب إنك فاكر تفاصيلي الصغيرة",
-            "حتى سكوتنا سوا حلو",
-            "إنت أول حد ببقى عايزة أحكيله",
-            "معاك بحس إني في بيتي.. باختصار إنت أماني",
-            "خناقاتنا بتخلص، وإحنا لا",
-            "لسه بفرح لما اسمك يظهر على موبايلي، كأنها أول مرة",
-            "عايزة أعمل معاك ذكريات أكتر",
-            "ولو الزمن رجع هختارك تاني"
+            "🌚أول مرة اتكلمنا مكنتش أعرف إنك هتبقى يومي كله وحياتي كلهاا🥹♥️",
+            "ضحكتك بتصلح أي يوم وحش🌚🥰",
+            "بحب إنك فاكر تفاصيلي الصغيرة🌚🫶",
+            "حتى سكوتنا سوا حلو🌚",
+            "إنت أول حد ببقى عايزة أحكيله🌚🥹",
+            "معاك بحس إني في بيتي.. باختصار إنت أماني🌚🫂",
+            "خناقاتنا بتخلص، وإحنا لا🌚♥️",
+            "لسه بفرح لما اسمك يظهر على موبايلي، كأنها أول مرة🌚♥️",
+            "عايزة أعمل معاك ذكريات أكتر🌚🥰",
+            " ولو الزمن رجع هختارك تاني يا شريكى🌚🙂‍↔️🥰"
         ];
 
         let litCount = 0;
@@ -440,7 +441,7 @@
             litCount++;
             document.getElementById('counter-text').textContent = `${litCount} من 10`;
 
-            updateLines();
+            
 
             if (litCount === 10) {
                 completeHeart();
@@ -467,6 +468,8 @@
 
         function completeHeart() {
             setTimeout(() => {
+            updateLines();
+
                 document.getElementById('heart-fill').style.opacity = '1';
                 document.getElementById('final-section').style.display = 'flex';
             }, 500);
